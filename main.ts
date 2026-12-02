@@ -35,6 +35,15 @@ function main(): void {
   if (text.trim().length === 0) {
     throw new Error("entry.txt must not be only white space");
   }
+  // The brief requires all five one-pound ingredients, an oven
+  // temperature, and the variations and tips sections. Fail loudly
+  // instead of submitting a recipe a later edit silently broke.
+  const lower = text.toLowerCase();
+  for (const needed of ["flour", "butter", "sugar", "eggs", "bananas", "175", "variations", "tips"]) {
+    if (!lower.includes(needed)) {
+      throw new Error(`entry.txt is missing required content: ${needed}`);
+    }
+  }
   const dir = outputDir();
   mkdirSync(dir, { recursive: true });
   const target = join(dir, "entry.txt");
